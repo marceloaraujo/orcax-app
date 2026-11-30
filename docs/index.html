@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OrcaX — do OrcaSlicer para a Kobra X</title>
+<meta name="description" content="App gratuito que envia arquivos do OrcaSlicer para as impressoras Anycubic Kobra X pela rede local (Modo LAN), com mapeamento de cores do ACE e painel das impressoras.">
+<meta property="og:title" content="OrcaX — do OrcaSlicer para a Kobra X">
+<meta property="og:description" content="Envie do OrcaSlicer direto para a sua Anycubic Kobra X, pela rede local, sem nuvem.">
+<meta property="og:image" content="https://marceloaraujo.github.io/orcax-app/img/painel.png">
+<style>
+:root {
+  --bg: #f5f7f7; --surface: #ffffff; --text: #172020; --muted: #5d6968; --line: #dfe5e4;
+  --accent: #0e8a7f; --accent-ink: #ffffff; --accent-soft: #dcf2ef; --shadow: 0 10px 40px rgba(16, 40, 38, .12);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101616; --surface: #182120; --text: #e6eeec; --muted: #9aa8a6; --line: #263231;
+    --accent: #4fd1c2; --accent-ink: #062320; --accent-soft: #15302d; --shadow: 0 10px 40px rgba(0, 0, 0, .45);
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; }
+a { color: var(--accent); }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+nav { display: flex; align-items: center; gap: 10px; padding: 18px 0; }
+.logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: var(--text); text-decoration: none; }
+.logo svg { width: 30px; height: 30px; }
+nav .links { margin-left: auto; display: flex; gap: 18px; font-size: 14px; }
+nav .links a { color: var(--muted); text-decoration: none; }
+nav .links a:hover { color: var(--text); }
+.hero { text-align: center; padding: 48px 0 28px; }
+.hero h1 { font-size: clamp(32px, 5.5vw, 54px); line-height: 1.1; margin: 0 0 16px; letter-spacing: -.02em; }
+.hero h1 span { color: var(--accent); }
+.hero p { font-size: clamp(17px, 2.2vw, 20px); color: var(--muted); max-width: 680px; margin: 0 auto 28px; }
+.cta { display: inline-flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 12px; font-weight: 600;
+  text-decoration: none; border: 1px solid var(--line); color: var(--text); background: var(--surface); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.btn:hover { filter: brightness(1.05); }
+.small { font-size: 13px; color: var(--muted); margin-top: 12px; }
+.shot { margin: 40px auto 0; border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--line); }
+.shot img { display: block; width: 100%; height: auto; }
+.caption { text-align: center; font-size: 14px; color: var(--muted); margin-top: 10px; }
+section { padding: 56px 0 8px; }
+h2 { font-size: 28px; margin: 0 0 22px; letter-spacing: -.01em; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+.card h3 { margin: 10px 0 6px; font-size: 17px; }
+.card p { margin: 0; color: var(--muted); font-size: 15px; }
+.ico { width: 38px; height: 38px; border-radius: 10px; background: var(--accent-soft); color: var(--accent);
+  display: grid; place-items: center; font-size: 20px; }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
+.split img { width: 100%; border-radius: 14px; box-shadow: var(--shadow); border: 1px solid var(--line); }
+@media (max-width: 760px) { .split { grid-template-columns: 1fr; } nav .links { display: none; } }
+ol.steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+ol.steps li { counter-increment: s; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px 18px 64px; position: relative; }
+ol.steps li::before { content: counter(s); position: absolute; left: 18px; top: 18px; width: 30px; height: 30px; border-radius: 50%;
+  background: var(--accent); color: var(--accent-ink); font-weight: 700; display: grid; place-items: center; font-size: 15px; }
+ol.steps b { display: block; margin-bottom: 2px; }
+ol.steps span { color: var(--muted); font-size: 15px; }
+code { background: var(--accent-soft); padding: 1px 6px; border-radius: 6px; font-size: 14px; }
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; }
+summary { cursor: pointer; font-weight: 600; }
+details p { color: var(--muted); margin: 10px 0 0; }
+footer { margin-top: 64px; padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+footer p { margin: 0 0 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="#">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor" opacity=".12"/>
+        <path d="M8 12h14l-4-4M24 20H10l4 4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      OrcaX
+    </a>
+    <div class="links">
+      <a href="#recursos">Recursos</a>
+      <a href="#como-usar">Como usar</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a href="https://github.com/marceloaraujo/orcax-app/releases">Versões</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <h1>Do OrcaSlicer para a sua <span>Kobra X</span>.</h1>
+    <p>O OrcaX faz o botão <b>Enviar</b> do OrcaSlicer funcionar com as impressoras Anycubic Kobra X — pela rede local, sem nuvem, com as cores do ACE e um painel das suas impressoras.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/marceloaraujo/orcax-app/releases/latest/download/OrcaX-macos.dmg">⬇︎ Baixar para macOS</a>
+      <a class="btn" href="#como-usar">Como funciona</a>
+    </div>
+    <div class="small">Grátis · macOS 12+ (Intel e Apple Silicon) · Windows e Linux em breve</div>
+    <div class="shot"><img src="img/painel.png" alt="Painel do OrcaX com cinco Kobra X: progresso, tempo restante, temperaturas e cores do ACE" width="1640" height="440"></div>
+    <div class="caption">O painel aparece na aba <b>Dispositivo</b> do OrcaSlicer.</div>
+  </header>
+
+  <section id="recursos">
+    <h2>O que ele faz</h2>
+    <div class="grid">
+      <div class="card"><div class="ico">⇪</div><h3>Envio direto do Orca</h3><p>"Enviar" no OrcaSlicer coloca o arquivo na memória da Kobra X que você escolher. Aceita .gcode e .gcode.3mf.</p></div>
+      <div class="card"><div class="ico">✓</div><h3>Confere antes de enviar</h3><p>Bloqueia arquivos fatiados para outra impressora ou para outro bico — sem desperdício de filamento.</p></div>
+      <div class="card"><div class="ico">◐</div><h3>Cores do ACE</h3><p>"Enviar e imprimir" abre o mapeamento: cada cor do arquivo vai para um slot do ACE. Só imprime quando você clica.</p></div>
+      <div class="card"><div class="ico">▦</div><h3>Painel da farm</h3><p>Progresso, tempo restante, horário de término, temperaturas e filamentos de todas as suas Kobra X.</p></div>
+      <div class="card"><div class="ico">⌕</div><h3>Acha as impressoras</h3><p>Procura na rede as Kobra X com o Modo LAN ligado e já cadastra com o nome certo.</p></div>
+      <div class="card"><div class="ico">⌂</div><h3>Tudo local</h3><p>Nada passa pela internet. O OrcaX só aceita conexões do seu próprio computador.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="split">
+      <div>
+        <h2>Escolha a Kobra livre e pronto</h2>
+        <p>Quando o arquivo chega do Orca, o OrcaX mostra quais impressoras estão livres e quais estão imprimindo. Você confirma, ele envia e confere se o arquivo chegou inteiro na memória da Kobra.</p>
+        <p class="small">Nenhum envio ou impressão acontece sem a sua confirmação.</p>
+      </div>
+      <img src="img/enviar.png" alt="Janela de envio do OrcaX com a lista de Kobra X e o estado de cada uma" width="1000" height="790" loading="lazy">
+    </div>
+  </section>
+
+  <section id="como-usar">
+    <h2>Como usar</h2>
+    <ol class="steps">
+      <li><b>Instale o OrcaX</b><span>Abra o .dmg e arraste para Aplicativos. Na primeira vez, o macOS pede confirmação em <i>Ajustes do Sistema → Privacidade e Segurança → Abrir Mesmo Assim</i> (o app ainda não é assinado pela Apple). Permita o acesso à rede local quando ele pedir.</span></li>
+      <li><b>Ligue o Modo LAN na Kobra X</b><span>Na tela da impressora: <i>Configurações → Rede → Modo LAN</i>.</span></li>
+      <li><b>Adicione as impressoras</b><span>No OrcaX: <i>Configuração → Procurar na rede</i>. Ou adicione pelo IP.</span></li>
+      <li><b>Configure o OrcaSlicer</b><span>No perfil da Kobra X, clique no ícone de rede e use: tipo <b>OctoPrint</b>, endereço <code>127.0.0.1:5000</code>, chave da API qualquer (ex.: <code>orcax</code>). Clique em <i>Testar</i>.</span></li>
+      <li><b>Fatie e envie</b><span>Use <i>Enviar</i> ou <i>Enviar e imprimir</i>. Acompanhe tudo na aba <i>Dispositivo</i>.</span></li>
+    </ol>
+  </section>
+
+  <section id="duvidas">
+    <h2>Dúvidas</h2>
+    <details><summary>Preciso deixar o OrcaX aberto?</summary><p>Sim, enquanto estiver enviando do Orca ou usando o painel. Ele pode ficar minimizado.</p></details>
+    <details><summary>O que muda ao ligar o Modo LAN?</summary><p>A impressora passa a conversar só pela rede local: o app da Anycubic deixa de controlá-la de fora de casa. O Anycubic Slicer Next continua funcionando pela rede.</p></details>
+    <details><summary>Funciona com outras impressoras Anycubic?</summary><p>Por enquanto só a Kobra X foi testada (firmware 2.0.2.x). Arquivos fatiados para outros modelos são bloqueados.</p></details>
+    <details><summary>O painel do Orca mostra "Not found" ou parou de atualizar.</summary><p>O Orca carrega o painel quando você seleciona a impressora. Troque de impressora e volte, ou reabra o Orca — com o OrcaX aberto.</p></details>
+    <details><summary>Encontrei um problema.</summary><p>Abra uma <a href="https://github.com/marceloaraujo/orcax-app/issues">issue no GitHub</a> contando o que aconteceu. O conteúdo da aba <i>Registro</i> do OrcaX ajuda bastante.</p></details>
+  </section>
+
+  <footer>
+    <p>O OrcaX é gratuito e independente. Não é afiliado, patrocinado nem aprovado pela Anycubic nem pelo projeto OrcaSlicer. "Anycubic", "Kobra" e "OrcaSlicer" são marcas de seus respectivos donos. O app usa um protocolo de rede não documentado oficialmente, que pode mudar com atualizações de firmware — use por sua conta e risco.</p>
+    <p>Obrigado à comunidade que documentou o Modo LAN: <a href="https://github.com/stribor/anycubic_kobrax">stribor/anycubic_kobrax</a>, <a href="https://github.com/eduardobittencourt/kobra-lan-cli">kobra-lan-cli</a> e <a href="https://github.com/Rec0iL/AnycubicGcodeFix">AnycubicGcodeFix</a>.</p>
+  </footer>
+</div>
+</body>
+</html>

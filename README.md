@@ -1,0 +1,76 @@
+# OrcaX
+
+**Envie do OrcaSlicer direto para a sua Anycubic Kobra X — pela rede local, sem nuvem.**
+
+O OrcaSlicer não tem um jeito de enviar arquivos para a Kobra X. O OrcaX resolve isso: ele roda no seu computador, se apresenta ao Orca como uma impressora OctoPrint e repassa o arquivo para a Kobra X pelo **Modo LAN**.
+
+![Painel do OrcaX na aba Dispositivo do OrcaSlicer](docs/img/painel.png)
+
+## O que ele faz
+
+- **"Enviar" no Orca → arquivo na memória da Kobra X** que você escolher (ele mostra quais estão livres).
+- **Confere o arquivo antes de enviar:** bloqueia se foi fatiado para outra impressora ou para outro bico.
+- **"Enviar e imprimir"** abre a tela de cores: você liga cada cor do arquivo a um slot do **ACE**. A impressão **só começa quando você clica**.
+- **Aba Dispositivo do Orca** vira um painel com todas as suas Kobra X: progresso, tempo restante, temperaturas e as cores do ACE.
+- **Acha as impressoras sozinho** na rede (as que estão com o Modo LAN ligado).
+- Aceita `.gcode` e `.gcode.3mf`.
+
+<img src="docs/img/enviar.png" alt="Escolha da Kobra X para enviar" width="520">
+
+## Download
+
+**[⬇︎ Baixar para macOS](https://github.com/marceloaraujo/orcax-app/releases/latest/download/OrcaX-macos.dmg)** — macOS 12 ou mais novo, Intel e Apple Silicon.
+
+Windows e Linux: em breve.
+
+Todas as versões ficam em [Releases](https://github.com/marceloaraujo/orcax-app/releases).
+
+## Instalação (macOS)
+
+1. Abra o `.dmg` e arraste o **OrcaX** para **Aplicativos**.
+2. Na primeira vez, o macOS avisa que não consegue verificar o desenvolvedor (o app ainda não é assinado pela Apple). Para abrir:
+   - tente abrir o OrcaX uma vez e feche o aviso;
+   - vá em **Ajustes do Sistema → Privacidade e Segurança**, role até o fim e clique em **Abrir Mesmo Assim** ao lado do OrcaX;
+   - confirme com a sua senha.
+3. Quando o macOS perguntar se o OrcaX pode **encontrar dispositivos na rede local**, clique em **Permitir** — sem isso ele não enxerga as impressoras.
+
+## Como usar
+
+### 1. Ligue o Modo LAN na Kobra X
+
+Na tela da impressora: **Configurações (engrenagem) → Rede → Modo LAN**. Com o Modo LAN ligado, a impressora sai da nuvem da Anycubic (o app Anycubic deixa de controlá-la de fora de casa); o Anycubic Slicer Next continua funcionando pela rede local.
+
+### 2. Adicione as impressoras no OrcaX
+
+Abra o OrcaX → **Configuração** → **Procurar na rede**. Se alguma não aparecer, use **Adicionar pelo IP** (o IP aparece na mesma tela do Modo LAN).
+
+### 3. Configure o OrcaSlicer
+
+1. Selecione o seu perfil da Kobra X (ex.: *Anycubic Kobra X 0.4 nozzle*).
+2. Clique no ícone de rede ao lado do nome da impressora.
+3. **Tipo de host:** OctoPrint · **Hostname, IP ou URL:** `127.0.0.1:5000` · **Chave da API:** qualquer texto (ex.: `orcax`).
+4. Clique em **Testar** — deve conectar.
+
+Pronto: fatie e use **Enviar** ou **Enviar e imprimir**. A aba **Dispositivo** mostra o painel das impressoras (se aparecer "Not found", troque de impressora e volte, ou reabra o Orca).
+
+## Perguntas frequentes
+
+**Preciso deixar o OrcaX aberto?** Sim, enquanto estiver enviando do Orca. Ele pode ficar minimizado.
+
+**Funciona com outras Anycubic?** Por enquanto só a Kobra X foi testada (firmware 2.0.2.x). O OrcaX bloqueia arquivos fatiados para outros modelos.
+
+**É seguro?** O OrcaX só aceita conexões do próprio computador (`127.0.0.1`), não guarda senhas nem tokens da impressora e nunca inicia uma impressão sem um clique seu. Nada passa pela internet.
+
+**Posso usar junto com outros apps que acompanham a Kobra?** Sim. A impressora aceita poucas conexões ao mesmo tempo; o OrcaX só se conecta enquanto o painel está aberto ou durante um envio.
+
+**Encontrei um problema.** Abra uma [issue](https://github.com/marceloaraujo/orcax-app/issues) contando o que aconteceu (o conteúdo da aba **Registro** do OrcaX ajuda bastante).
+
+## Aviso
+
+O OrcaX é gratuito e independente. Não é afiliado, patrocinado nem aprovado pela Anycubic nem pelo projeto OrcaSlicer. "Anycubic", "Kobra" e "OrcaSlicer" são marcas de seus respectivos donos. O app usa um protocolo de rede não documentado oficialmente, que pode mudar com atualizações de firmware. Use por sua conta e risco e acompanhe as primeiras impressões.
+
+Obrigado à comunidade que documentou o Modo LAN: [stribor/anycubic_kobrax](https://github.com/stribor/anycubic_kobrax), [eduardobittencourt/kobra-lan-cli](https://github.com/eduardobittencourt/kobra-lan-cli) e [Rec0iL/AnycubicGcodeFix](https://github.com/Rec0iL/AnycubicGcodeFix).
+
+---
+
+**English:** OrcaX is a free desktop app (macOS for now) that lets OrcaSlicer send files to Anycubic Kobra X printers over LAN mode. It poses as an OctoPrint host on `127.0.0.1:5000`, checks the file (printer model and nozzle), uploads it to the Kobra X you pick, lets you map file colors to ACE slots before starting, and turns OrcaSlicer's Device tab into a live dashboard of your printers. The app UI is in Portuguese for now.
