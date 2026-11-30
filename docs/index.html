@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OrcaX — do OrcaSlicer para a Kobra X</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
 <meta name="description" content="App gratuito que envia arquivos do OrcaSlicer para as impressoras Anycubic Kobra X pela rede local (Modo LAN), com mapeamento de cores do ACE e painel das impressoras.">
 <meta property="og:title" content="OrcaX — do OrcaSlicer para a Kobra X">
 <meta property="og:description" content="Envie do OrcaSlicer direto para a sua Anycubic Kobra X, pela rede local, sem nuvem.">
@@ -27,7 +29,8 @@ a { color: var(--accent); }
 .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
 nav { display: flex; align-items: center; gap: 10px; padding: 18px 0; }
 .logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: var(--text); text-decoration: none; }
-.logo svg { width: 30px; height: 30px; }
+.logo img { width: 34px; height: 34px; }
+.hero-icon { width: 112px; height: 112px; margin-bottom: 8px; }
 nav .links { margin-left: auto; display: flex; gap: 18px; font-size: 14px; }
 nav .links a { color: var(--muted); text-decoration: none; }
 nav .links a:hover { color: var(--text); }
@@ -73,8 +76,7 @@ footer p { margin: 0 0 8px; }
 <div class="wrap">
   <nav>
     <a class="logo" href="#">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor" opacity=".12"/>
-        <path d="M8 12h14l-4-4M24 20H10l4 4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <img src="img/icon.png" alt="" width="34" height="34">
       OrcaX
     </a>
     <div class="links">
@@ -86,6 +88,7 @@ footer p { margin: 0 0 8px; }
   </nav>
 
   <header class="hero">
+    <img class="hero-icon" src="img/icon.png" alt="Ícone do OrcaX">
     <h1>Do OrcaSlicer para a sua <span>Kobra X</span>.</h1>
     <p>O OrcaX faz o botão <b>Enviar</b> do OrcaSlicer funcionar com as impressoras Anycubic Kobra X — pela rede local, sem nuvem, com as cores do ACE e um painel das suas impressoras.</p>
     <div class="cta">

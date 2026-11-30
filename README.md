@@ -1,6 +1,9 @@
+<img src="docs/img/icon.png" alt="" width="96" align="left">
+
 # OrcaX
 
 **Envie do OrcaSlicer direto para a sua Anycubic Kobra X — pela rede local, sem nuvem.**
+<br clear="left">
 
 O OrcaSlicer não tem um jeito de enviar arquivos para a Kobra X. O OrcaX resolve isso: ele roda no seu computador, se apresenta ao Orca como uma impressora OctoPrint e repassa o arquivo para a Kobra X pelo **Modo LAN**.
 
