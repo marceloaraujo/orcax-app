@@ -43,6 +43,7 @@ nav .links a:hover { color: var(--text); }
   text-decoration: none; border: 1px solid var(--line); color: var(--text); background: var(--surface); }
 .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
 .btn:hover { filter: brightness(1.05); }
+.beta { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 2px 6px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); }
 .small { font-size: 13px; color: var(--muted); margin-top: 12px; }
 .shot { margin: 40px auto 0; border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--line); }
 .shot img { display: block; width: 100%; height: auto; }
@@ -93,9 +94,10 @@ footer p { margin: 0 0 8px; }
     <p>O OrcaX faz o botão <b>Enviar</b> do OrcaSlicer funcionar com as impressoras Anycubic Kobra X — pela rede local, sem nuvem, com as cores do ACE e um painel das suas impressoras.</p>
     <div class="cta">
       <a class="btn primary" href="https://github.com/marceloaraujo/orcax-app/releases/latest/download/OrcaX-macos.dmg">⬇︎ Baixar para macOS</a>
-      <a class="btn" href="#como-usar">Como funciona</a>
+      <a class="btn" href="https://github.com/marceloaraujo/orcax-app/releases/latest/download/OrcaX-windows.zip">Windows <span class="beta">beta</span></a>
+      <a class="btn" href="https://github.com/marceloaraujo/orcax-app/releases/latest/download/OrcaX-linux.tar.gz">Linux <span class="beta">beta</span></a>
     </div>
-    <div class="small">Grátis · macOS 12+ (Intel e Apple Silicon) · Windows e Linux em breve</div>
+    <div class="small">Grátis · macOS 12+ (Intel e Apple Silicon) · Windows 10/11 e Linux x64 em beta, ainda não testados com a impressora</div>
     <div class="shot"><img src="img/painel.png" alt="Painel do OrcaX com cinco Kobra X: progresso, tempo restante, temperaturas e cores do ACE" width="1640" height="440"></div>
     <div class="caption">O painel aparece na aba <b>Dispositivo</b> do OrcaSlicer.</div>
   </header>
@@ -126,7 +128,7 @@ footer p { margin: 0 0 8px; }
   <section id="como-usar">
     <h2>Como usar</h2>
     <ol class="steps">
-      <li><b>Instale o OrcaX</b><span>Abra o .dmg e arraste para Aplicativos. Na primeira vez, o macOS pede confirmação em <i>Ajustes do Sistema → Privacidade e Segurança → Abrir Mesmo Assim</i> (o app ainda não é assinado pela Apple). Permita o acesso à rede local quando ele pedir.</span></li>
+      <li><b>Instale o OrcaX</b><span><b>macOS:</b> abra o .dmg e arraste para Aplicativos. Na primeira vez, libere em <i>Ajustes do Sistema → Privacidade e Segurança → Abrir Mesmo Assim</i> (o app ainda não é assinado pela Apple) e permita o acesso à rede local.<br><b>Windows (beta):</b> descompacte o .zip e abra o OrcaX.exe; no aviso do SmartScreen, <i>Mais informações → Executar assim mesmo</i>.<br><b>Linux (beta):</b> descompacte o .tar.gz e rode <code>./OrcaX/orcax</code>.</span></li>
       <li><b>Ligue o Modo LAN na Kobra X</b><span>Na tela da impressora: <i>Configurações → Rede → Modo LAN</i>.</span></li>
       <li><b>Adicione as impressoras</b><span>No OrcaX: <i>Configuração → Procurar na rede</i>. Ou adicione pelo IP.</span></li>
       <li><b>Configure o OrcaSlicer</b><span>No perfil da Kobra X, clique no ícone de rede e use: tipo <b>OctoPrint</b>, endereço <code>127.0.0.1:5000</code>, chave da API qualquer (ex.: <code>orcax</code>). Clique em <i>Testar</i>.</span></li>
@@ -138,6 +140,7 @@ footer p { margin: 0 0 8px; }
     <h2>Dúvidas</h2>
     <details><summary>Preciso deixar o OrcaX aberto?</summary><p>Sim, enquanto estiver enviando do Orca ou usando o painel. Ele pode ficar minimizado.</p></details>
     <details><summary>O que muda ao ligar o Modo LAN?</summary><p>A impressora passa a conversar só pela rede local: o app da Anycubic deixa de controlá-la de fora de casa. O Anycubic Slicer Next continua funcionando pela rede.</p></details>
+    <details><summary>As versões de Windows e Linux funcionam?</summary><p>Elas compilam e abrem, mas ainda não foram testadas com uma Kobra X de verdade — por isso estão marcadas como beta. Se testar, conte como foi numa <a href="https://github.com/marceloaraujo/orcax-app/issues">issue</a>.</p></details>
     <details><summary>Funciona com outras impressoras Anycubic?</summary><p>Por enquanto só a Kobra X foi testada (firmware 2.0.2.x). Arquivos fatiados para outros modelos são bloqueados.</p></details>
     <details><summary>O painel do Orca mostra "Not found" ou parou de atualizar.</summary><p>O Orca carrega o painel quando você seleciona a impressora. Troque de impressora e volte, ou reabra o Orca — com o OrcaX aberto.</p></details>
     <details><summary>Encontrei um problema.</summary><p>Abra uma <a href="https://github.com/marceloaraujo/orcax-app/issues">issue no GitHub</a> contando o que aconteceu. O conteúdo da aba <i>Registro</i> do OrcaX ajuda bastante.</p></details>

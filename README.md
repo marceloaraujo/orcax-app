@@ -22,9 +22,13 @@ O OrcaSlicer não tem um jeito de enviar arquivos para a Kobra X. O OrcaX resolv
 
 ## Download
 
-**[⬇︎ Baixar para macOS](https://github.com/marceloaraujo/orcax-app/releases/latest/download/OrcaX-macos.dmg)** — macOS 12 ou mais novo, Intel e Apple Silicon.
+| Sistema | Arquivo | |
+|---|---|---|
+| **macOS** 12 ou mais novo (Intel e Apple Silicon) | [⬇︎ OrcaX-macos.dmg](https://github.com/marceloaraujo/orcax-app/releases/latest/download/OrcaX-macos.dmg) | |
+| **Windows** 10/11 (64 bits) | [⬇︎ OrcaX-windows.zip](https://github.com/marceloaraujo/orcax-app/releases/latest/download/OrcaX-windows.zip) | beta |
+| **Linux** x64 | [⬇︎ OrcaX-linux.tar.gz](https://github.com/marceloaraujo/orcax-app/releases/latest/download/OrcaX-linux.tar.gz) | beta |
 
-Windows e Linux: em breve.
+As versões de **Windows e Linux são beta**: compilam e abrem, mas ainda não foram testadas com uma Kobra X de verdade. Se testar, conte como foi numa [issue](https://github.com/marceloaraujo/orcax-app/issues).
 
 Todas as versões ficam em [Releases](https://github.com/marceloaraujo/orcax-app/releases).
 
@@ -36,6 +40,17 @@ Todas as versões ficam em [Releases](https://github.com/marceloaraujo/orcax-app
    - vá em **Ajustes do Sistema → Privacidade e Segurança**, role até o fim e clique em **Abrir Mesmo Assim** ao lado do OrcaX;
    - confirme com a sua senha.
 3. Quando o macOS perguntar se o OrcaX pode **encontrar dispositivos na rede local**, clique em **Permitir** — sem isso ele não enxerga as impressoras.
+
+## Instalação (Windows, beta)
+
+1. Descompacte o `OrcaX-windows.zip` numa pasta (ex.: `C:\OrcaX`) e abra o **OrcaX.exe**.
+2. Se aparecer "O Windows protegeu o computador", clique em **Mais informações → Executar assim mesmo** (o app ainda não é assinado).
+3. Se o firewall perguntar, permita o acesso às **redes privadas** — é como o OrcaX fala com as impressoras.
+
+## Instalação (Linux, beta)
+
+1. Descompacte: `tar xzf OrcaX-linux.tar.gz` e rode `./OrcaX/orcax`.
+2. Precisa do GTK 3 (já vem na maioria das distribuições; no Ubuntu/Debian: `sudo apt install libgtk-3-0`).
 
 ## Como usar
 
