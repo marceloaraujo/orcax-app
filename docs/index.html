@@ -45,7 +45,7 @@ nav .links a:hover { color: var(--text); }
 .btn:hover { filter: brightness(1.05); }
 .beta { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 2px 6px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); }
 .small { font-size: 13px; color: var(--muted); margin-top: 12px; }
-.shot { margin: 40px auto 0; border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--line); }
+.shot { margin: 40px auto 0; max-width: 960px; border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--line); }
 .shot img { display: block; width: 100%; height: auto; }
 .caption { text-align: center; font-size: 14px; color: var(--muted); margin-top: 10px; }
 section { padding: 56px 0 8px; }
@@ -71,6 +71,13 @@ summary { cursor: pointer; font-weight: 600; }
 details p { color: var(--muted); margin: 10px 0 0; }
 footer { margin-top: 64px; padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
 footer p { margin: 0 0 8px; }
+.credits { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
+.credits .rights { margin: 0; color: var(--text); }
+.yt { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 10px; font-weight: 600;
+  text-decoration: none; color: var(--text); background: var(--surface); border: 1px solid var(--line); }
+.yt svg { width: 22px; height: 16px; flex: none; }
+.yt:hover { border-color: #ff0033; }
 </style>
 </head>
 <body>
@@ -98,7 +105,7 @@ footer p { margin: 0 0 8px; }
       <a class="btn" href="https://github.com/marceloaraujo/orcax-app/releases/latest/download/OrcaX-linux.tar.gz">Linux <span class="beta">beta</span></a>
     </div>
     <div class="small">Grátis · macOS 12+ (Intel e Apple Silicon) · Windows 10/11 e Linux x64 em beta, ainda não testados com a impressora</div>
-    <div class="shot"><img src="img/painel.png" alt="Painel do OrcaX com cinco Kobra X: progresso, tempo restante, temperaturas e cores do ACE" width="1640" height="440"></div>
+    <div class="shot"><img src="img/painel.png" alt="Painel do OrcaX com cinco Kobra X: progresso, tempo restante, temperaturas e cores do ACE" width="1560" height="1170"></div>
     <div class="caption">O painel aparece na aba <b>Dispositivo</b> do OrcaSlicer.</div>
   </header>
 
@@ -149,6 +156,13 @@ footer p { margin: 0 0 8px; }
   <footer>
     <p>O OrcaX é gratuito e independente. Não é afiliado, patrocinado nem aprovado pela Anycubic nem pelo projeto OrcaSlicer. "Anycubic", "Kobra" e "OrcaSlicer" são marcas de seus respectivos donos. O app usa um protocolo de rede não documentado oficialmente, que pode mudar com atualizações de firmware — use por sua conta e risco.</p>
     <p>Obrigado à comunidade que documentou o Modo LAN: <a href="https://github.com/stribor/anycubic_kobrax">stribor/anycubic_kobrax</a>, <a href="https://github.com/eduardobittencourt/kobra-lan-cli">kobra-lan-cli</a> e <a href="https://github.com/Rec0iL/AnycubicGcodeFix">AnycubicGcodeFix</a>.</p>
+    <div class="credits">
+      <p class="rights">© 2026 O Marcelo 3D - Estudio Mapps. Todos os direitos reservados.</p>
+      <a class="yt" href="https://www.youtube.com/@omarcelo3d" target="_blank" rel="noopener">
+        <svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#ff0033"/><path d="M11 5.5v9l7.5-4.5z" fill="#fff"/></svg>
+        O Marcelo 3D no YouTube
+      </a>
+    </div>
   </footer>
 </div>
 </body>
