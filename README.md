@@ -66,7 +66,7 @@ Abra o OrcaX → **Configuração** → **Procurar na rede**. Se alguma não apa
 
 1. Selecione o seu perfil da Kobra X (ex.: *Anycubic Kobra X 0.4 nozzle*).
 2. Clique no ícone de rede ao lado do nome da impressora.
-3. **Tipo de host:** OctoPrint · **Hostname, IP ou URL:** `127.0.0.1:5000` · **Chave da API:** qualquer texto (ex.: `orcax`).
+3. **Tipo de host:** OctoPrint · **Hostname, IP ou URL:** `127.0.0.1:5880` · **Chave da API:** qualquer texto (ex.: `orcax`).
 4. Clique em **Testar** — deve conectar.
 
 Pronto: fatie e use **Enviar** ou **Enviar e imprimir**. A aba **Dispositivo** mostra o painel das impressoras (se aparecer "Not found", troque de impressora e volte, ou reabra o Orca).
@@ -81,6 +81,8 @@ Pronto: fatie e use **Enviar** ou **Enviar e imprimir**. A aba **Dispositivo** m
 
 **Posso usar junto com outros apps que acompanham a Kobra?** Sim. A impressora aceita poucas conexões ao mesmo tempo; o OrcaX só se conecta enquanto o painel está aberto ou durante um envio.
 
+**Eu usava a porta 5000.** Desde a 0.1.2 o OrcaX usa a `5880` (no Mac, a 5000 também é do Receptor AirPlay). No OrcaSlicer, troque o endereço para `127.0.0.1:5880` e clique em **Testar**.
+
 **Encontrei um problema.** Abra uma [issue](https://github.com/marceloaraujo/orcax-app/issues) contando o que aconteceu (o conteúdo da aba **Registro** do OrcaX ajuda bastante).
 
 ## Aviso
@@ -91,4 +93,4 @@ Obrigado à comunidade que documentou o Modo LAN: [stribor/anycubic_kobrax](http
 
 ---
 
-**English:** OrcaX is a free desktop app (macOS for now) that lets OrcaSlicer send files to Anycubic Kobra X printers over LAN mode. It poses as an OctoPrint host on `127.0.0.1:5000`, checks the file (printer model and nozzle), uploads it to the Kobra X you pick, lets you map file colors to ACE slots before starting, and turns OrcaSlicer's Device tab into a live dashboard of your printers. The app UI is in Portuguese for now.
+**English:** OrcaX is a free desktop app (macOS; Windows and Linux in beta) that lets OrcaSlicer send files to Anycubic Kobra X printers over LAN mode. It poses as an OctoPrint host on `127.0.0.1:5880`, checks the file (printer model and nozzle), uploads it to the Kobra X you pick, lets you map file colors to ACE slots before starting, and turns OrcaSlicer's Device tab into a live dashboard of your printers. The app UI is in Portuguese for now.

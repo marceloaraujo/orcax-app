@@ -138,7 +138,7 @@ footer p { margin: 0 0 8px; }
       <li><b>Instale o OrcaX</b><span><b>macOS:</b> abra o .dmg e arraste para Aplicativos. Na primeira vez, libere em <i>Ajustes do Sistema → Privacidade e Segurança → Abrir Mesmo Assim</i> (o app ainda não é assinado pela Apple) e permita o acesso à rede local.<br><b>Windows (beta):</b> descompacte o .zip e abra o OrcaX.exe; no aviso do SmartScreen, <i>Mais informações → Executar assim mesmo</i>.<br><b>Linux (beta):</b> descompacte o .tar.gz e rode <code>./OrcaX/orcax</code>.</span></li>
       <li><b>Ligue o Modo LAN na Kobra X</b><span>Na tela da impressora: <i>Configurações → Rede → Modo LAN</i>.</span></li>
       <li><b>Adicione as impressoras</b><span>No OrcaX: <i>Configuração → Procurar na rede</i>. Ou adicione pelo IP.</span></li>
-      <li><b>Configure o OrcaSlicer</b><span>No perfil da Kobra X, clique no ícone de rede e use: tipo <b>OctoPrint</b>, endereço <code>127.0.0.1:5000</code>, chave da API qualquer (ex.: <code>orcax</code>). Clique em <i>Testar</i>.</span></li>
+      <li><b>Configure o OrcaSlicer</b><span>No perfil da Kobra X, clique no ícone de rede e use: tipo <b>OctoPrint</b>, endereço <code>127.0.0.1:5880</code>, chave da API qualquer (ex.: <code>orcax</code>). Clique em <i>Testar</i>.</span></li>
       <li><b>Fatie e envie</b><span>Use <i>Enviar</i> ou <i>Enviar e imprimir</i>. Acompanhe tudo na aba <i>Dispositivo</i>.</span></li>
     </ol>
   </section>
@@ -149,6 +149,7 @@ footer p { margin: 0 0 8px; }
     <details><summary>O que muda ao ligar o Modo LAN?</summary><p>A impressora passa a conversar só pela rede local: o app da Anycubic deixa de controlá-la de fora de casa. O Anycubic Slicer Next continua funcionando pela rede.</p></details>
     <details><summary>As versões de Windows e Linux funcionam?</summary><p>Elas compilam e abrem, mas ainda não foram testadas com uma Kobra X de verdade — por isso estão marcadas como beta. Se testar, conte como foi numa <a href="https://github.com/marceloaraujo/orcax-app/issues">issue</a>.</p></details>
     <details><summary>Funciona com outras impressoras Anycubic?</summary><p>Por enquanto só a Kobra X foi testada (firmware 2.0.2.x). Arquivos fatiados para outros modelos são bloqueados.</p></details>
+    <details><summary>Eu usava a porta 5000. O que mudou?</summary><p>Desde a versão 0.1.2 o OrcaX usa a porta <code>5880</code>: no Mac, a 5000 também é do Receptor AirPlay. No OrcaSlicer, troque o endereço da impressora para <code>127.0.0.1:5880</code> e clique em <i>Testar</i>.</p></details>
     <details><summary>O painel do Orca mostra "Not found" ou parou de atualizar.</summary><p>O Orca carrega o painel quando você seleciona a impressora. Troque de impressora e volte, ou reabra o Orca — com o OrcaX aberto.</p></details>
     <details><summary>Encontrei um problema.</summary><p>Abra uma <a href="https://github.com/marceloaraujo/orcax-app/issues">issue no GitHub</a> contando o que aconteceu. O conteúdo da aba <i>Registro</i> do OrcaX ajuda bastante.</p></details>
   </section>
