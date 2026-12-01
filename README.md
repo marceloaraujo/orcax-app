@@ -15,6 +15,7 @@ O OrcaSlicer não tem um jeito de enviar arquivos para a Kobra X. O OrcaX resolv
 - **Confere o arquivo antes de enviar:** bloqueia se foi fatiado para outra impressora ou para outro bico.
 - **"Enviar e imprimir"** abre a tela de cores: você liga cada cor do arquivo a um slot do **ACE**. A impressão **só começa quando você clica**.
 - **Aba Dispositivo do Orca** vira um painel com todas as suas Kobra X: progresso, tempo restante, temperaturas e as cores do ACE.
+- **Purga certa nas trocas de cor** (novo na 0.1.3): a Kobra X purga o volume definido no Orca, com os rolos em qualquer slot do ACE.
 - **Acha as impressoras sozinho** na rede (as que estão com o Modo LAN ligado).
 - Aceita `.gcode` e `.gcode.3mf`.
 
@@ -73,7 +74,22 @@ Abra o OrcaX → **Configuração** → **Procurar na rede**. Se alguma não apa
 
 Pronto: fatie e use **Enviar** ou **Enviar e imprimir**. A aba **Dispositivo** mostra o painel das impressoras (se aparecer "Not found", troque de impressora e volte, ou reabra o Orca).
 
+## Purga nas trocas de cor (novo na 0.1.3)
+
+A Kobra X faz a purga sozinha a cada troca de cor, mas depende de informações que só o Anycubic Slicer Next escreve no arquivo. Sem elas, as trocas vindas do OrcaSlicer podiam sair manchadas. Agora o OrcaX acrescenta essas informações antes de enviar.
+
+- **A purga é a do Orca:** a impressora usa os *Volumes de purga* que você define no OrcaSlicer.
+- **Qualquer slot do ACE:** os rolos não precisam estar na ordem dos filamentos do Orca. Basta escolher o slot certo de cada cor no OrcaX.
+- **Vale depois do envio:** a correção vai dentro do arquivo. Imprimir mais tarde pela tela da impressora também usa a purga certa.
+- **Só comentários:** antes de trocar o arquivo, o OrcaX confere que nenhum comando de impressão mudou.
+
+**Exporta para pendrive ou pasta?** Em **Configuração › Purga nas trocas de cor**, copie a linha do pós-processador e cole no Orca em *Processo › Outros › Scripts de pós-processamento* (modo Avançado). Não precisa de Python. No Mac, por enquanto, só funciona com Apple Silicon.
+
 ## Perguntas frequentes
+
+**Preciso colocar os rolos na mesma ordem dos filamentos do Orca?** Não. Testamos com a ordem invertida e a Kobra X usou a purga certa. Só escolha, no OrcaX, o slot onde cada cor está.
+
+**As trocas de cor saem manchadas.** Use a versão 0.1.3 ou mais nova e envie o arquivo de novo pelo OrcaX: os enviados antes não têm a correção. Se ainda manchar, aumente os *Volumes de purga* no OrcaSlicer.
 
 **Preciso deixar o OrcaX aberto?** Sim, enquanto estiver enviando do Orca. Ele pode ficar minimizado.
 
