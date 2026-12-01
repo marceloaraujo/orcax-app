@@ -35,17 +35,19 @@ Todas as versões ficam em [Releases](https://github.com/marceloaraujo/orcax-app
 ## Instalação (macOS)
 
 1. Abra o `.dmg` e arraste o **OrcaX** para **Aplicativos**.
-2. Na primeira vez, o macOS avisa que não consegue verificar o desenvolvedor (o app ainda não é assinado pela Apple). Para abrir:
-   - tente abrir o OrcaX uma vez e feche o aviso;
-   - vá em **Ajustes do Sistema → Privacidade e Segurança**, role até o fim e clique em **Abrir Mesmo Assim** ao lado do OrcaX;
-   - confirme com a sua senha.
-3. Quando o macOS perguntar se o OrcaX pode **encontrar dispositivos na rede local**, clique em **Permitir** — sem isso ele não enxerga as impressoras.
+2. Abra o OrcaX. Na primeira vez aparece **"OrcaX não foi aberto"** (o app ainda não é assinado pela Apple).
+3. Clique em **Concluído**. ⚠️ **Não** clique em *Mover para o Lixo* — isso apaga o app.
+4. Vá em **Ajustes do Sistema → Privacidade e Segurança**, role até o fim e, ao lado de "OrcaX foi bloqueado", clique em **Abrir Mesmo Assim**. Confirme com a sua senha.
+5. Quando o OrcaX perguntar se pode **encontrar dispositivos na rede local**, clique em **Permitir** — sem isso ele não enxerga as impressoras.
+
+Nas próximas vezes ele abre direto.
 
 ## Instalação (Windows, beta)
 
 1. Descompacte o `OrcaX-windows.zip` numa pasta (ex.: `C:\OrcaX`) e abra o **OrcaX.exe**.
-2. Se aparecer "O Windows protegeu o computador", clique em **Mais informações → Executar assim mesmo** (o app ainda não é assinado).
-3. Se o firewall perguntar, permita o acesso às **redes privadas** — é como o OrcaX fala com as impressoras.
+2. Na primeira vez aparece a tela azul **"O Windows protegeu o computador"** (o app ainda não é assinado).
+3. Clique no link **Mais informações** e depois em **Executar assim mesmo**. ⚠️ O botão *Não executar* só fecha o aviso.
+4. Se o Firewall do Windows perguntar, permita o acesso às **redes privadas** — é como o OrcaX fala com as impressoras.
 
 ## Instalação (Linux, beta)
 

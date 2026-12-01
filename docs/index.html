@@ -13,12 +13,12 @@
 <style>
 :root {
   --bg: #f5f7f7; --surface: #ffffff; --text: #172020; --muted: #5d6968; --line: #dfe5e4;
-  --accent: #0e8a7f; --accent-ink: #ffffff; --accent-soft: #dcf2ef; --shadow: 0 10px 40px rgba(16, 40, 38, .12);
+  --accent: #0e8a7f; --accent-ink: #ffffff; --accent-soft: #dcf2ef; --warn: #9a5b00; --warn-soft: #fff1d6; --shadow: 0 10px 40px rgba(16, 40, 38, .12);
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #101616; --surface: #182120; --text: #e6eeec; --muted: #9aa8a6; --line: #263231;
-    --accent: #4fd1c2; --accent-ink: #062320; --accent-soft: #15302d; --shadow: 0 10px 40px rgba(0, 0, 0, .45);
+    --accent: #4fd1c2; --accent-ink: #062320; --accent-soft: #15302d; --warn: #ffb74d; --warn-soft: #3a2c12; --shadow: 0 10px 40px rgba(0, 0, 0, .45);
   }
 }
 * { box-sizing: border-box; }
@@ -44,6 +44,13 @@ nav .links a:hover { color: var(--text); }
 .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
 .btn:hover { filter: brightness(1.05); }
 .beta { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 2px 6px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); }
+.lead { color: var(--muted); max-width: 760px; margin: -8px 0 18px; }
+.grid.two { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.card.os h3 { margin: 0 0 10px; font-size: 18px; display: flex; align-items: center; gap: 8px; }
+.card.os ol { margin: 0; padding-left: 20px; color: var(--muted); font-size: 15px; display: grid; gap: 8px; }
+.card.os ol b { color: var(--text); }
+.warn { margin-top: 6px; padding: 8px 10px; border-radius: 8px; background: var(--warn-soft); color: var(--warn); font-size: 14px; }
+.card.os .warn b, .card.os .warn i { color: var(--warn); }
 .small { font-size: 13px; color: var(--muted); margin-top: 12px; }
 .shot { margin: 40px auto 0; max-width: 960px; border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--line); }
 .shot img { display: block; width: 100%; height: auto; }
@@ -90,6 +97,7 @@ footer p { margin: 0 0 8px; }
     <div class="links">
       <a href="#recursos">Recursos</a>
       <a href="#como-usar">Como usar</a>
+      <a href="#primeira-abertura">Instalação</a>
       <a href="#duvidas">Dúvidas</a>
       <a href="https://github.com/marceloaraujo/orcax-app/releases">Versões</a>
     </div>
@@ -135,12 +143,39 @@ footer p { margin: 0 0 8px; }
   <section id="como-usar">
     <h2>Como usar</h2>
     <ol class="steps">
-      <li><b>Instale o OrcaX</b><span><b>macOS:</b> abra o .dmg e arraste para Aplicativos. Na primeira vez, libere em <i>Ajustes do Sistema → Privacidade e Segurança → Abrir Mesmo Assim</i> (o app ainda não é assinado pela Apple) e permita o acesso à rede local.<br><b>Windows (beta):</b> descompacte o .zip e abra o OrcaX.exe; no aviso do SmartScreen, <i>Mais informações → Executar assim mesmo</i>.<br><b>Linux (beta):</b> descompacte o .tar.gz e rode <code>./OrcaX/orcax</code>.</span></li>
+      <li><b>Instale o OrcaX</b><span><b>macOS:</b> abra o .dmg e arraste o OrcaX para Aplicativos.<br><b>Windows (beta):</b> descompacte o .zip numa pasta e abra o OrcaX.exe.<br><b>Linux (beta):</b> descompacte o .tar.gz e rode <code>./OrcaX/orcax</code>.<br>Na primeira vez, o sistema mostra um aviso de segurança — veja abaixo <a href="#primeira-abertura">como passar por ele</a>.</span></li>
       <li><b>Ligue o Modo LAN na Kobra X</b><span>Na tela da impressora: <i>Configurações → Rede → Modo LAN</i>.</span></li>
       <li><b>Adicione as impressoras</b><span>No OrcaX: <i>Configuração → Procurar na rede</i>. Ou adicione pelo IP.</span></li>
       <li><b>Configure o OrcaSlicer</b><span>No perfil da Kobra X, clique no ícone de rede e use: tipo <b>OctoPrint</b>, endereço <code>127.0.0.1:5880</code>, chave da API qualquer (ex.: <code>orcax</code>). Clique em <i>Testar</i>.</span></li>
       <li><b>Fatie e envie</b><span>Use <i>Enviar</i> ou <i>Enviar e imprimir</i>. Acompanhe tudo na aba <i>Dispositivo</i>.</span></li>
     </ol>
+  </section>
+
+  <section id="primeira-abertura">
+    <h2>Primeira abertura: o aviso de segurança</h2>
+    <p class="lead">O OrcaX ainda não é assinado pela Apple nem pela Microsoft, então na primeira vez o sistema mostra um aviso. Isso é esperado — siga os passos abaixo uma única vez.</p>
+    <div class="grid two">
+      <div class="card os">
+        <h3>macOS</h3>
+        <ol>
+          <li>Abra o OrcaX. Aparece a janela <b>"OrcaX não foi aberto"</b>.</li>
+          <li>Clique em <b>Concluído</b>.<div class="warn">⚠︎ <b>Não</b> clique em <i>Mover para o Lixo</i> — isso apaga o app.</div></li>
+          <li>Abra <b>Ajustes do Sistema → Privacidade e Segurança</b> e role até o fim.</li>
+          <li>Ao lado de "OrcaX foi bloqueado", clique em <b>Abrir Mesmo Assim</b> e confirme com a sua senha.</li>
+          <li>Quando o OrcaX perguntar se pode <b>encontrar dispositivos na rede local</b>, clique em <b>Permitir</b>.</li>
+        </ol>
+      </div>
+      <div class="card os">
+        <h3>Windows <span class="beta">beta</span></h3>
+        <ol>
+          <li>Abra o OrcaX.exe. Aparece a tela azul <b>"O Windows protegeu o computador"</b>.</li>
+          <li>Clique no link <b>Mais informações</b> (no texto, logo abaixo da mensagem).<div class="warn">⚠︎ O botão <i>Não executar</i> só fecha o aviso e não abre o app.</div></li>
+          <li>Clique em <b>Executar assim mesmo</b>.</li>
+          <li>Se o Firewall do Windows perguntar, permita o acesso às <b>redes privadas</b>.</li>
+        </ol>
+      </div>
+    </div>
+    <p class="small">Nas próximas vezes o OrcaX abre direto, sem aviso.</p>
   </section>
 
   <section id="duvidas">
