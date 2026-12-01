@@ -55,7 +55,6 @@ ul.checks li { position: relative; padding-left: 30px; color: var(--muted); }
 ul.checks li::before { content: "✓"; position: absolute; left: 0; top: 0; width: 20px; height: 20px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 700; display: grid; place-items: center; margin-top: 3px; }
 ul.checks b { color: var(--text); }
 .card.os p { margin: 0 0 10px; }
-pre.line { margin: 8px 0 10px; padding: 10px 12px; border-radius: 8px; background: var(--accent-soft); color: var(--text); font-size: 13px; white-space: pre-wrap; word-break: break-all; }
 .warn { margin-top: 6px; padding: 8px 10px; border-radius: 8px; background: var(--warn-soft); color: var(--warn); font-size: 14px; }
 .card.os .warn b, .card.os .warn i { color: var(--warn); }
 .small { font-size: 13px; color: var(--muted); margin-top: 12px; }
@@ -165,8 +164,7 @@ footer p { margin: 0 0 8px; }
       </div>
       <div class="card os">
         <h3>Exportando para pendrive ou pasta</h3>
-        <p>O OrcaX traz um pós-processador para o Orca, sem precisar de Python. Copie a linha pronta em <b>Configuração › Purga nas trocas de cor</b> e cole no Orca em <i>Processo › Outros › Scripts de pós-processamento</i> (modo Avançado). No Mac, ela é parecida com:</p>
-        <pre class="line">"/Applications/OrcaX.app/Contents/MacOS/orcax-kobra-header";</pre>
+        <p>O OrcaX traz um pós-processador para o Orca, sem precisar de Python. A linha pronta, com o caminho certo do seu computador, fica em <b>Configuração › Purga nas trocas de cor</b>: clique em <b>Copiar</b> e cole no Orca em <i>Processo › Outros › Scripts de pós-processamento</i> (modo Avançado).</p>
         <p class="small" style="margin:0">No Mac, o pós-processador funciona por enquanto só com Apple Silicon. Usar os dois caminhos juntos não faz mal: um arquivo já corrigido não é alterado de novo.</p>
       </div>
     </div>
