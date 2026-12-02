@@ -127,10 +127,11 @@ footer p { margin: 0 0 8px; }
   <section id="recursos">
     <h2>O que ele faz</h2>
     <div class="grid">
+      <div class="card"><div class="ico">▤</div><h3>Na barra de menus <span class="new">novo</span></h3><p>Fechar a janela não encerra: o OrcaX fica no ícone da barra e abre um painel quando chega um arquivo. Ali você escolhe a Kobra, as cores e imprime.</p></div>
       <div class="card"><div class="ico">⇪</div><h3>Envio direto do Orca</h3><p>"Enviar" no OrcaSlicer coloca o arquivo na memória da Kobra X que você escolher. Aceita .gcode e .gcode.3mf.</p></div>
       <div class="card"><div class="ico">✓</div><h3>Confere antes de enviar</h3><p>Bloqueia arquivos fatiados para outra impressora ou para outro bico — sem desperdício de filamento.</p></div>
       <div class="card"><div class="ico">◐</div><h3>Cores do ACE</h3><p>"Enviar e imprimir" abre o mapeamento: cada cor do arquivo vai para um slot do ACE. Só imprime quando você clica.</p></div>
-      <div class="card"><div class="ico">◎</div><h3>Purga certa nas trocas <span class="new">novo</span></h3><p>A Kobra X purga o volume definido no Orca a cada troca de cor, com os rolos em qualquer slot do ACE.</p></div>
+      <div class="card"><div class="ico">◎</div><h3>Purga certa nas trocas</h3><p>A Kobra X purga o volume definido no Orca a cada troca de cor, com os rolos em qualquer slot do ACE.</p></div>
       <div class="card"><div class="ico">▦</div><h3>Painel da farm</h3><p>Progresso, tempo restante, horário de término, temperaturas e filamentos de todas as suas Kobra X.</p></div>
       <div class="card"><div class="ico">⌕</div><h3>Acha as impressoras</h3><p>Procura na rede as Kobra X com o Modo LAN ligado e já cadastra com o nome certo.</p></div>
       <div class="card"><div class="ico">⌂</div><h3>Tudo local</h3><p>Nada passa pela internet. O OrcaX só aceita conexões do seu próprio computador.</p></div>
@@ -212,6 +213,7 @@ footer p { margin: 0 0 8px; }
     <h2>Dúvidas</h2>
     <details><summary>Preciso deixar o OrcaX aberto?</summary><p>Sim, enquanto estiver enviando do Orca ou usando o painel. Ele pode ficar minimizado.</p></details>
     <details><summary>O que muda ao ligar o Modo LAN?</summary><p>A impressora passa a conversar só pela rede local: o app da Anycubic deixa de controlá-la de fora de casa. O Anycubic Slicer Next continua funcionando pela rede.</p></details>
+    <details><summary>Fechei a janela e o OrcaX continua rodando?</summary><p>Sim, desde a 0.2.0: ele fica no ícone da barra de menus (Mac) ou da bandeja (Windows, Linux) recebendo os arquivos do Orca. Para encerrar, clique no ícone com o botão direito e escolha <i>Sair do OrcaX</i>. Em <i>Configuração › Barra de menus</i> dá para abrir o OrcaX junto com o computador.</p></details>
     <details><summary>As versões de Windows e Linux funcionam?</summary><p>Elas compilam e abrem, mas ainda não foram testadas com uma Kobra X de verdade — por isso estão marcadas como beta. Se testar, conte como foi numa <a href="https://github.com/marceloaraujo/orcax-app/issues">issue</a>.</p></details>
     <details><summary>Funciona com outras impressoras Anycubic?</summary><p>Por enquanto só a Kobra X foi testada (firmware 2.0.2.x). Arquivos fatiados para outros modelos são bloqueados.</p></details>
     <details><summary>Eu usava a porta 5000. O que mudou?</summary><p>Desde a versão 0.1.2 o OrcaX usa a porta <code>5880</code>: no Mac, a 5000 também é do Receptor AirPlay. No OrcaSlicer, troque o endereço da impressora para <code>127.0.0.1:5880</code> e clique em <i>Testar</i>.</p></details>

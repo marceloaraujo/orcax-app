@@ -11,6 +11,7 @@ O OrcaSlicer não tem um jeito de enviar arquivos para a Kobra X. O OrcaX resolv
 
 ## O que ele faz
 
+- **Fica na barra de menus** (novo na 0.2.0): fechar a janela não encerra. Quando chega um arquivo do Orca, um painel abre no ícone para escolher a Kobra, as cores e imprimir.
 - **"Enviar" no Orca → arquivo na memória da Kobra X** que você escolher (ele mostra quais estão livres).
 - **Confere o arquivo antes de enviar:** bloqueia se foi fatiado para outra impressora ou para outro bico.
 - **"Enviar e imprimir"** abre a tela de cores: você liga cada cor do arquivo a um slot do **ACE**. A impressão **só começa quando você clica**.
@@ -91,7 +92,7 @@ A Kobra X faz a purga sozinha a cada troca de cor, mas depende de informações 
 
 **As trocas de cor saem manchadas.** Use a versão 0.1.3 ou mais nova e envie o arquivo de novo pelo OrcaX: os enviados antes não têm a correção. Se ainda manchar, aumente os *Volumes de purga* no OrcaSlicer.
 
-**Preciso deixar o OrcaX aberto?** Sim, enquanto estiver enviando do Orca. Ele pode ficar minimizado.
+**Preciso deixar o OrcaX aberto?** Sim, enquanto estiver enviando do Orca. Desde a 0.2.0 basta o ícone na barra de menus (ou na bandeja): fechar a janela não encerra. Para sair, use *Sair do OrcaX* no menu do ícone.
 
 **Funciona com outras Anycubic?** Por enquanto só a Kobra X foi testada (firmware 2.0.2.x). O OrcaX bloqueia arquivos fatiados para outros modelos.
 
